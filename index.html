@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PH Tube</title>
+
+    <!-- Tailwind + DaisyUI -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@4.12.24/dist/full.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      /* Card hover effect */
+      .card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+      .card-body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body class="bg-base-100 min-h-screen flex flex-col">
+    <!-- HEADER -->
+    <header>
+      <nav
+        class="w-11/12 mx-auto py-3 flex justify-between items-center border-b-2"
+      >
+        <div id="home-logo" class="logo w-[100px] cursor-pointer">
+          <img src="assets/Logo.png" alt="PH Tube" />
+        </div>
+
+        <div class="serach">
+          <label class="input input-bordered flex items-center gap-2">
+            <input
+              id="search-input"
+              type="text"
+              class="grow"
+              placeholder="Search video here"
+            />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+              class="h-4 w-4 opacity-70"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </label>
+        </div>
+        <div class="sort">
+          <button id="sort-btn" class="btn bg-red-600 text-white">
+            Sort by Views
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container mx-auto mt-4 px-4 flex-grow">
+      <!-- Categories -->
+      <section class="flex justify-center gap-3 mb-4" id="categories"></section>
+
+      <!-- Loader -->
+      <div id="loading-spinner" class="text-center my-10 hidden">
+        <span class="loading loading-spinner text-primary loading-lg"></span>
+      </div>
+
+      <!-- Video Cards -->
+      <section>
+        <div
+          id="videos"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+        ></div>
+
+        <!-- Show more -->
+        <div id="show-more-container" class="hidden text-center my-8">
+          <button id="show-more" class="btn bg-red-600 text-white">
+            Show More
+          </button>
+        </div>
+      </section>
+
+      <!-- Modal -->
+      <dialog id="customModal" class="modal modal-bottom sm:modal-middle">
+        <div class="modal-box">
+          <div id="modal-content"></div>
+          <div class="modal-action">
+            <form method="dialog">
+              <button class="btn">Close</button>
+            </form>
+          </div>
+        </div>
+      </dialog>
+    </main>
+
+    <footer class="text-center text-gray-600 text-sm my-4">
+      &copy; 2025 PH Tube. All rights reserved.
+    </footer>
+
+    <script src="video.js"></script>
+  </body>
+</html>
